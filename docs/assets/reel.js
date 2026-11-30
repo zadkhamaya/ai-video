@@ -1,7 +1,8 @@
 /* ai-video showreel: one video at a time.
    - Without JS every video keeps its native controls (preload none).
    - With JS the paused control bar gives way to a play button; play starts with sound, the other players step back.
-   - On a mouse or trackpad, hovering a vertical piece previews it muted; phones and data saver load nothing until a tap. */
+   - On a mouse or trackpad, resting on a vertical piece for 250 ms previews it muted, and leaving drops the preview
+     and its download; phones and data saver load nothing until a tap. */
 (function () {
   'use strict';
   document.documentElement.classList.add('js');
@@ -23,12 +24,23 @@
     } catch (e) {}
   }
 
+  /* a preview that ends without a click is dropped completely: pausing alone keeps the download running,
+     which would take bandwidth from the video the visitor actually picks */
+  function attach(p, v) { if (!v.getAttribute('src')) v.src = p.dataset.src; }
+  function unload(p, v) {
+    clearTimeout(p._hover);
+    p.classList.remove('previewing');
+    delete p.dataset.previewed;
+    if (!v.paused) v.pause();
+    if (!p.classList.contains('started') && v.getAttribute('src')) { v.removeAttribute('src'); v.load(); }
+  }
+
   function stopOthers(keep) {
     pieces.forEach(function (p) {
       if (p === keep) return;
       var v = p.querySelector('video');
-      if (!v.paused) v.pause();
-      p.classList.remove('previewing');
+      if (p.classList.contains('started')) { if (!v.paused) v.pause(); }
+      else unload(p, v);
     });
   }
 
@@ -42,10 +54,13 @@
     var btn = p.querySelector('.play');
     var tall = !!p.querySelector('.player.tall');
     v.controls = false;
+    p.dataset.src = v.getAttribute('src');
 
     btn.addEventListener('click', function () {
+      clearTimeout(p._hover);
       stopOthers(p);
       p.classList.remove('previewing');
+      attach(p, v);
       v.muted = false;
       v.controls = true;
       if (p.dataset.previewed) { v.currentTime = 0; delete p.dataset.previewed; }
@@ -65,18 +80,23 @@
 
     if (canPreview && tall) {
       var player = p.querySelector('.player');
+      /* the preview starts only once the pointer rests on a tile, so sweeping across the row loads nothing */
       player.addEventListener('mouseenter', function () {
-        if (body.classList.contains('watching')) return;
-        v.muted = true;
-        p.classList.add('previewing');
-        p.dataset.previewed = '1';
-        var r = v.play();
-        if (r && r.catch) r.catch(function () {});
+        if (body.classList.contains('watching') || p.classList.contains('started')) return;
+        clearTimeout(p._hover);
+        p._hover = setTimeout(function () {
+          if (body.classList.contains('watching')) return;
+          attach(p, v);
+          v.muted = true;
+          p.classList.add('previewing');
+          p.dataset.previewed = '1';
+          var r = v.play();
+          if (r && r.catch) r.catch(function () {});
+        }, 250);
       });
       player.addEventListener('mouseleave', function () {
-        if (!p.classList.contains('previewing')) return;
-        p.classList.remove('previewing');
-        v.pause();
+        if (p.classList.contains('started')) return;
+        unload(p, v);
       });
     }
   });
