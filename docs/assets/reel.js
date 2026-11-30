@@ -66,6 +66,9 @@
       if (p.dataset.previewed) { v.currentTime = 0; delete p.dataset.previewed; }
       var r = v.play();
       if (r && r.catch) r.catch(function () {});
+      /* a preview that is already running fires no new "play" event when it is unmuted, so mark it here */
+      p.classList.add('on', 'started');
+      refresh();
       if (coarse && !tall) bigScreen(v);
     });
 
@@ -80,6 +83,19 @@
 
     if (canPreview && tall) {
       var player = p.querySelector('.player');
+      /* while the muted preview runs, a cue says the piece has sound, and a click anywhere on it plays with sound */
+      var cue = document.createElement('span');
+      cue.className = 'cue';
+      cue.setAttribute('aria-hidden', 'true');
+      cue.innerHTML = '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">' +
+        '<path d="M3 7.5h3l4.5-3.5v12L6 12.5H3z" fill="currentColor" stroke="none"/><path d="M13.5 7.2a4 4 0 0 1 0 5.6"/><path d="M15.9 4.9a7.2 7.2 0 0 1 0 10.2"/></svg>' +
+        '<span>Click for sound</span>';
+      player.appendChild(cue);
+      player.addEventListener('click', function (e) {
+        if (!p.classList.contains('previewing') || e.target === btn) return;
+        e.preventDefault();
+        btn.click();
+      });
       /* the preview starts only once the pointer rests on a tile, so sweeping across the row loads nothing */
       player.addEventListener('mouseenter', function () {
         if (body.classList.contains('watching') || p.classList.contains('started')) return;
