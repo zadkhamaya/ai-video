@@ -60,8 +60,8 @@ header.top :focus-visible { outline-color: var(--canvas); }
 .feed-wrap { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 9fr); gap: 40px clamp(32px, 4vw, 64px); align-items: end;
              padding-top: clamp(36px, 5vh, 56px); padding-bottom: clamp(56px, 8vh, 88px); }
 .intro-col { align-self: stretch; display: flex; flex-direction: column; justify-content: space-between; gap: 32px; }
-h1 { font-family: var(--font-display); font-weight: 600; font-size: clamp(2rem, 2.6vw, 2.6rem); line-height: 1.06; letter-spacing: -0.03em; color: var(--ink); text-wrap: balance; }
-h1 .ln { display: block; }
+.statement { font-family: var(--font-display); font-weight: 600; font-size: clamp(2rem, 2.6vw, 2.6rem); line-height: 1.06; letter-spacing: -0.03em; color: var(--ink); text-wrap: balance; }
+.statement .ln { display: block; }
 .lede { max-width: 34ch; font-size: 17px; line-height: 1.55; }
 .hint { margin-top: 18px; font-size: 14px; line-height: 1.45; color: var(--text-3); }
 
@@ -107,6 +107,34 @@ h1 .ln { display: block; }
 body.watching .piece:not(.on) .player { opacity: .38; filter: saturate(.5); }
 body.watching .piece:not(.on) .player:hover { opacity: .75; filter: none; }
 
+/* the introduction: a full-bleed billboard under the header, the title over the frame's dark left side;
+   it plays only when asked, with sound, and the title steps away while it plays */
+.hero { position: relative; background: #0d0a22; color: var(--canvas); }
+.hero .player { border-radius: 0; width: 100%; max-height: calc(100svh - 96px); background: #0d0a22; }
+.hero .player video { background: #0d0a22; }
+.hero .play { display: none !important; }
+.js .hero .player { cursor: pointer; }
+.hero .over { position: absolute; inset: 0; display: flex; align-items: flex-end; pointer-events: none;
+              background: linear-gradient(90deg, rgba(13, 10, 34, .78) 0%, rgba(13, 10, 34, .35) 38%, rgba(13, 10, 34, 0) 60%),
+                          linear-gradient(0deg, rgba(13, 10, 34, .6) 0%, rgba(13, 10, 34, 0) 40%);
+              transition: opacity .4s var(--ease); }
+.hero .over .wrap { width: 100%; padding-bottom: clamp(28px, 6vh, 64px); }
+.hero .box { max-width: 520px; pointer-events: auto; }
+.eyebrow { margin-bottom: 14px; font: 500 12px/1.4 var(--font-mono); letter-spacing: .08em; text-transform: uppercase; color: rgba(243, 238, 232, .75); }
+.hero-title { font-family: var(--font-display); font-weight: 600; font-size: clamp(2.2rem, 3.6vw, 3.6rem); line-height: 1.06; letter-spacing: -0.03em; color: var(--canvas); text-wrap: balance; }
+.hero-line { margin-top: 16px; max-width: 36ch; font-size: 17px; color: rgba(243, 238, 232, .9); }
+.watch { display: none; margin-top: 22px; align-items: center; gap: 12px; min-height: 52px; padding: 0 22px 0 18px; border: 0; border-radius: 999px;
+         background: var(--blue); color: var(--canvas); font: 600 16px/1 var(--font-text); cursor: pointer; transition: background-color .2s ease-out; }
+.js .watch { display: inline-flex; }
+.watch::before { content: ""; flex: none; width: 14px; height: 16px; background: var(--canvas); clip-path: polygon(0 0, 100% 50%, 0 100%); }
+.watch:hover { background: var(--indigo); }
+.watch:focus-visible { outline: 2px solid var(--canvas); outline-offset: 3px; }
+.watch .dur { color: rgba(243, 238, 232, .8); }
+.hero.started .over { opacity: 0; }
+.hero.started .box { pointer-events: none; }
+.hero ::selection { background: rgba(243, 238, 232, .25); color: var(--white); }
+body.watching .hero:not(.on) .player { opacity: .38; filter: saturate(.5); }
+
 /* the cinema: a full-bleed indigo band, the two wide scenes letterboxed at full width */
 .cinema { background: var(--indigo); color: var(--canvas); padding: clamp(56px, 8vh, 96px) 0 clamp(64px, 9vh, 104px); }
 .cinema ::selection { background: rgba(243, 238, 232, .25); color: var(--white); }
@@ -140,7 +168,7 @@ footer { background: var(--blue); }
   .feed-wrap { grid-template-columns: minmax(0, 1fr); align-items: start; }
   .intro-col { justify-content: flex-start; gap: 24px; }
   .intro-col { max-width: 640px; }
-  h1 { font-size: clamp(2rem, 5vw, 2.75rem); }
+  .statement { font-size: clamp(2rem, 5vw, 2.75rem); }
   .feed { justify-self: start; max-width: none; }
 }
 
@@ -152,7 +180,7 @@ footer { background: var(--blue); }
   .brand { font-size: 19px; }
   .page .cs { display: none; }
   .feed-wrap { padding-top: 32px; padding-bottom: 48px; gap: 28px; }
-  h1 { font-size: min(2rem, 7.4vw); }
+  .statement { font-size: min(2rem, 7.4vw); }
   .intro-col { gap: 18px; }
   .feed { width: auto; justify-self: stretch; grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 74%; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory;
           margin: 0 calc(-1 * max(var(--gutter), env(safe-area-inset-left))); padding: 0 max(var(--gutter), env(safe-area-inset-left)) 6px;
@@ -164,4 +192,9 @@ footer { background: var(--blue); }
   .cinema figcaption { grid-template-columns: minmax(0, 1fr); }
   .cinema figcaption .meta { grid-column: 1; grid-row: auto; margin-top: 8px; }
   .play { width: 56px; height: 56px; margin: -28px 0 0 -28px; }
+  .hero .over { position: static; background: none; }
+  .hero .over .wrap { padding-top: 22px; padding-bottom: 36px; }
+  .hero { background: var(--indigo); }
+  .hero-title { font-size: min(2.2rem, 9vw); }
+  .hero.started .over { opacity: 1; }
 }

@@ -81,6 +81,17 @@
     v.addEventListener('pause', function () { p.classList.remove('on'); refresh(); });
     v.addEventListener('ended', function () { p.classList.remove('on'); refresh(); });
 
+    /* the introduction has its own labelled button over the frame, and a click on the frame starts it too */
+    var watch = p.querySelector('.watch');
+    if (watch) {
+      watch.addEventListener('click', function () { btn.click(); });
+      p.querySelector('.player').addEventListener('click', function (e) {
+        if (p.classList.contains('started')) return;
+        e.preventDefault();
+        btn.click();
+      });
+    }
+
     if (canPreview && tall) {
       var player = p.querySelector('.player');
       /* while the muted preview runs, a cue says the piece has sound, and a click anywhere on it plays with sound */

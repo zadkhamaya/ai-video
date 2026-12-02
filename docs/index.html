@@ -6,9 +6,10 @@
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#0033FF">
 <title>AI video: made for the feed, made for the screen</title>
-<meta name="description" content="Five AI video pieces directed by Geofrie A. Putra with Seedance: a fashion reel, two creator videos and two dramatic scenes.">
+<meta name="description" content="Geofrie A. Putra, creative technologist: a short introduction, then five AI video pieces directed with Seedance: a fashion reel, two creator videos and two dramatic scenes.">
 <link rel="preload" href="assets/fonts/unbounded.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/style.css?v=5">
+<link rel="preload" href="assets/poster-intro.jpg" as="image">
+<link rel="stylesheet" href="assets/style.css?v=6">
 </head>
 <body>
 <a class="skip" href="#main">Skip to the videos</a>
@@ -20,9 +21,22 @@
 </header>
 
 <main id="main">
+<section class="hero piece" aria-labelledby="h-intro">
+  <div class="player wide">
+    <video controls src="assets/intro.mp4" poster="assets/poster-intro.jpg" preload="none" playsinline aria-label="Introduction, 31 seconds"></video>
+    <button type="button" class="play" aria-label="Play the introduction with sound"></button>
+  </div>
+  <div class="over"><div class="wrap"><div class="box">
+    <p class="eyebrow">Introduction</p>
+    <h1 class="hero-title" id="h-intro">Hi, I&rsquo;m Geofrie.</h1>
+    <p class="hero-line">Who I am, what I make and the automation behind it.</p>
+    <button type="button" class="watch">Watch with sound <span class="dur">31&#8239;s</span></button>
+  </div></div></div>
+</section>
+
 <div class="wrap feed-wrap" id="top">
   <div class="intro-col">
-    <h1><span class="ln">Made for the feed.</span> <span class="ln">Made for the screen.</span></h1>
+    <h2 class="statement"><span class="ln">Made for the feed.</span> <span class="ln">Made for the screen.</span></h2>
     <div class="intro-foot">
       <p class="lede">Five pieces I directed with Seedance: a fashion reel, two creator videos and two dramatic scenes. Each face holds from shot to shot.</p>
       <p class="hint" id="hint" hidden>Hover to preview, click to watch with sound.</p>
@@ -90,6 +104,6 @@
   <span class="name">Geofrie A. Putra</span>
   <p>Get in touch on <a href="https://www.linkedin.com/in/geofrieazaryaputra/">LinkedIn</a> &middot; More: <a href="https://latent.zadkhamaya.xyz/ad-versions/">ad-versions</a> &middot; <a href="https://latent.zadkhamaya.xyz/talent-swap/">talent-swap</a> &middot; <a href="https://latent.zadkhamaya.xyz/clean-plate/">clean plate</a></p>
 </div></div></footer>
-<script src="assets/reel.js?v=4"></script>
+<script src="assets/reel.js?v=5"></script>
 </body>
 </html>
