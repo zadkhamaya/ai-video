@@ -65,9 +65,9 @@ header.top :focus-visible { outline-color: var(--canvas); }
 .lede { max-width: 34ch; font-size: 17px; line-height: 1.55; }
 .hint { margin-top: 18px; font-size: 14px; line-height: 1.45; color: var(--text-3); }
 
-.feed { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: repeat(4, auto); column-gap: var(--gap); row-gap: 0;
+.feed { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-template-rows: repeat(4, auto); column-gap: var(--gap); row-gap: 0;
         /* the players' height is capped by the screen: 9:16 at (screen - header - captions) */
-        max-width: calc((100svh - 96px - 230px) * 9 / 16 * 3 + var(--gap) * 2); justify-self: end; width: 100%; }
+        max-width: calc((100svh - 96px - 230px) * 9 / 16 * 4 + var(--gap) * 3); justify-self: end; width: 100%; }
 
 .player { position: relative; overflow: hidden; border-radius: 28px; background: var(--stage); isolation: isolate;
           transition: opacity .32s var(--ease), filter .32s var(--ease), transform .32s var(--ease); }
