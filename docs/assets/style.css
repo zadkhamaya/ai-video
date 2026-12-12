@@ -154,6 +154,12 @@ body.watching .hero:not(.on) .player { opacity: .38; filter: saturate(.5); }
 .cinema figcaption .meta { grid-column: 2; grid-row: 1; margin-top: 16px; }
 .cinema .play { box-shadow: none; }
 .cinema .play:focus-visible { box-shadow: none; outline-offset: 4px; }
+/* Frame 0 leads the band on its own; its title carries the weight of a section heading */
+.cinema .feature { margin-bottom: clamp(64px, 10vh, 112px); }
+.cinema .feature .t { font-size: clamp(1.75rem, 2.7vw, 2.5rem); line-height: 1.1; letter-spacing: -0.02em; }
+.cinema .feature .line { font-size: 17px; max-width: 56ch; }
+/* in the display face the zero reads as an O: the title's 0 is set in the mono, as on the film's title card */
+.cinema .feature .zero { font-family: var(--font-mono); font-weight: 500; font-size: .92em; letter-spacing: 0; }
 
 /* footer: the kit's closing band on blue; contact and links on top, the wordmark across the full width, the clock under it */
 .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
