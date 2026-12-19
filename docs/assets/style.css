@@ -73,6 +73,7 @@ header.top :focus-visible { outline-color: var(--canvas); }
           transition: opacity .32s var(--ease), filter .32s var(--ease), transform .32s var(--ease); }
 .player.tall { aspect-ratio: 9 / 16; }
 .player.wide { aspect-ratio: 1920 / 824; }
+.player.hd { aspect-ratio: 16 / 9; }
 .player video { display: block; width: 100%; height: 100%; object-fit: cover; background: var(--stage); }
 
 .play { display: none; position: absolute; left: 50%; top: 50%; width: 64px; height: 64px; margin: -32px 0 0 -32px; padding: 0; border: 0; border-radius: 50%;
